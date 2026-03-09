@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shop</title>
+
+  <!-- background styles and basic layout -->
+  <style>
+    /* full‑screen gradient + illustration */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg,#4a90e2,#9013fe);
+      color:#333;
+    }
+    header {
+      padding: 1rem 2rem;
+      background: rgba(255,255,255,0.9);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 2px 4px rgba(0,0,0,.1);
+      position: sticky;
+      top:0;
+      z-index:100;
+    }
+    header h1 { margin:0; font-size:1.5rem; color:#4a90e2; }
+    .cart-count { background:#e74c3c; color:#fff; border-radius:50%; padding:.25rem .6rem; }
+    main {
+      padding:2rem;
+      max-width:1200px;
+      margin:0 auto;
+    }
+    .products {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+      gap:1.5rem;
+    }
+    .product {
+      background:#fff;
+      border-radius:8px;
+      overflow:hidden;
+      box-shadow:0 2px 8px rgba(0,0,0,.1);
+      display:flex;
+      flex-direction:column;
+    }
+    .product img {
+      width:100%;
+      aspect-ratio:1/1;
+      object-fit:cover;
+    }
+    .product-details {
+      padding:1rem;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .product-details h2 {
+      font-size:1.1rem;
+      margin:0 0 .5rem;
+    }
+    .product-details .price {
+      color:#27ae60;
+      font-weight:bold;
+      margin-bottom:.5rem;
+    }
+    .product-details button {
+      background:#4a90e2;
+      color:#fff;
+      border:none;
+      padding:.5rem;
+      border-radius:4px;
+      cursor:pointer;
+      transition:background .2s;
+    }
+    .product-details button:hover { background:#357ab8; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Shop</h1>
+    <div>Cart: <span id="cart-count" class="cart-count">0</span></div>
+  </header>
+  <main>
+    <div class="products" id="products"></div>
+  </main>
+
+  <script>
+    // sample data
+    const items = [
+      { id:1, title:'T‑shirt', price:19.99, img:'https://via.placeholder.com/300' },
+      { id:2, title:'Sneakers', price:59.99, img:'https://via.placeholder.com/300' },
+      { id:3, title:'Backpack', price:39.99, img:'https://via.placeholder.com/300' },
+      { id:4, title:'Watch', price:99.99, img:'https://via.placeholder.com/300' }
+    ];
+
+    const productsEl = document.getElementById('products');
+    const cartCountEl = document.getElementById('cart-count');
+    let cartCount = 0;
+
+    function renderProducts() {
+      productsEl.innerHTML = '';
+      items.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'product';
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.title}">
+          <div class="product-details">
+            <h2>${item.title}</h2>
+            <div class="price">$${item.price.toFixed(2)}</div>
+            <button data-id="${item.id}">Add to cart</button>
+          </div>`;
+        productsEl.appendChild(div);
+      });
+    }
+
+    productsEl.addEventListener('click', e => {
+      if (e.target.tagName === 'BUTTON') {
+        cartCount++;
+        cartCountEl.textContent = cartCount;
+      }
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
